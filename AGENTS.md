@@ -2,6 +2,10 @@
 
 This pipeline is harness-agnostic by design: the skills are plain-markdown playbooks, the contracts are plain files, and the tools are `git`, `gh`/`glab` and file edits. Any capable coding agent — Kiro, opencode, OpenAI Codex, Gemini CLI, Cursor, Zed, aider, Claude Code, an OSS model on any harness — can run it by following this page. (The `.claude-plugin/` manifests exist only for harnesses with native plugin support; nothing else depends on them.)
 
+## Delivering changes to my-skills
+
+For maintenance of Mateuss18/my-skills, a request to change the repository authorizes committing the scoped change, pushing its branch, opening and merging its pull request into the default branch once required checks and reviews pass, and deleting the task branch and temporary worktree or files after verifying the merge. Do not wait for a separate delivery request. This project-specific authorization takes precedence over the pipeline's human-only merge rule for my-skills. The pipeline's merge rules continue to apply in target repositories.
+
 ## How to run a skill without a skill system
 
 1. Open `skills/<name>/SKILL.md` and follow it top to bottom as your instructions for the task. The user's argument (a card path, a PR number, an idea) is the skill's input. Ignore the YAML frontmatter — it is skill-system metadata for harnesses with native skill support (`disable-model-invocation` included).
