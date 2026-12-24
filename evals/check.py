@@ -8,6 +8,7 @@ PUBLIC = {
     "groundwork", "make-guidelines", "create-product", "create-tasks",
     "do-task", "watch-pr", "chaos-engineering", "watch-health",
 }
+STANDALONE = {"design-ui-ux-especialista"}
 DELIVERY = {"do-task", "watch-pr", "chaos-engineering"}
 PREFIX = "${CLAUDE_PLUGIN_ROOT}/shared/"
 SECTIONS = [
@@ -39,11 +40,13 @@ def metadata(path):
 
 def check_skills():
     paths = sorted((ROOT / "skills").glob("*/SKILL.md"))
-    check({p.parent.name for p in paths} == PUBLIC, "Public skill inventory changed")
+    check({p.parent.name for p in paths} == PUBLIC | STANDALONE, "Public skill inventory changed")
     for path in paths:
         name = path.parent.name
         fields, body = metadata(path)
         check(fields.get("name") == name and fields.get("description"), path)
+        if name in STANDALONE:
+            continue
         check(re.fullmatch(r"\d+\.\d+\.\d+", fields.get("version", "")), path)
         expected = "false" if name == "watch-pr" else "true"
         check(fields.get("disable-model-invocation", "false") == expected, path)
@@ -67,6 +70,7 @@ def check_manifests():
     check(plugin["name"] == market["name"] == "ship-it", "Manifest name mismatch")
     for name in PUBLIC:
         check(name in plugin["description"], f"Plugin description missing {name}")
+    for name in PUBLIC | STANDALONE:
         check(f"`/{name}`" in read("README.md"), f"README missing {name}")
     check(any(item["name"] == plugin["name"] and item["source"] == "./"
               for item in market["plugins"]), "Missing root plugin")
@@ -92,4 +96,4 @@ if __name__ == "__main__":
     check_skills()
     check_manifests()
     check_example()
-    print("OK: 8 skills, shared references, plugin manifests and example card")
+    print(f"OK: {len(PUBLIC | STANDALONE)} skills, shared references, plugin manifests and example card")

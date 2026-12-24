@@ -29,6 +29,8 @@ Compare o resultado com o [exemplo de hidratação](examples/hydration-app/). Pa
 | [`/chaos-engineering`](skills/chaos-engineering/SKILL.md) | Testar falhas e casos extremos localmente |
 | [`/watch-health`](skills/watch-health/SKILL.md) | Avaliar métricas após uma implantação |
 
+| [`/design-ui-ux-especialista`](skills/design-ui-ux-especialista/SKILL.md) | Conceber, revisar e implementar interfaces web e mobile |
+
 ## Personalização
 
-Use o [modelo](templates/skill.md) para criar uma pasta por skill em `skills/<nome>/SKILL.md`. Mantenha dados privados fora da coleção. Rode `python evals/check.py` para validar a estrutura. O verificador original espera exatamente as oito skills do ship-it. Atualize o catálogo e o verificador ao ampliar a coleção.
+Use o [modelo](templates/skill.md) para criar uma pasta por skill em `skills/<nome>/SKILL.md`. Mantenha dados privados fora da coleção. Rode `python evals/check.py` para validar a estrutura. O verificador confere o inventário do ship-it e das skills independentes. Atualize o catálogo e o verificador ao ampliar a coleção.

@@ -1,0 +1,12 @@
+interface:
+  display_name: "Especialista em design de UI/UX"
+  short_description: "Conceba e revise interfaces a partir de tarefas reais"
+  default_prompt: "Use $design-ui-ux-especialista para revisar este fluxo, priorizar melhorias e explicar como verificá-las."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  products:
+  - chatgpt
+  - codex
+  - atlas
+  allow_implicit_invocation: true
